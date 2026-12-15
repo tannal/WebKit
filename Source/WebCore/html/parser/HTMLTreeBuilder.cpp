@@ -1613,7 +1613,8 @@ void HTMLTreeBuilder::callTheAdoptionAgency(AtomHTMLToken& token)
         HTMLFormattingElementList::Bookmark bookmark = m_tree.activeFormattingElements().bookmarkFor(*formattingElement);
         // 4.11.
         auto* node = furthestBlock;
-        auto* lastNode = furthestBlock;
+        auto* lastNode = m_tree.beginAdoptionAgency(*furthestBlock);
+        bool bookmarkMoved = false;
         auto* nextNode = node->next();
         // 4.13.
         unsigned innerLoopCounter = 0;
@@ -1644,15 +1645,15 @@ void HTMLTreeBuilder::callTheAdoptionAgency(AtomHTMLToken& token)
             node->replaceElement(WTF::move(newItem));
 
             // 4.13.7.
-            if (lastNode == furthestBlock)
+            if (!bookmarkMoved) {
                 bookmark.moveToAfter(*nodeEntry);
+                bookmarkMoved = true;
+            }
             // 4.13.8.
-            m_tree.reparent(*node, *lastNode);
-            // 4.13.9.
-            lastNode = node;
+            lastNode = m_tree.reparent(*node, lastNode);
         }
         // 14.
-        m_tree.insertAlreadyParsedChild(commonAncestor, *lastNode);
+        m_tree.insertAlreadyParsedChild(commonAncestor, lastNode);
         // 15.
         auto newItem = m_tree.createElementFromSavedToken(formattingElementRecord->stackItem());
         // 16.
@@ -2734,7 +2735,7 @@ void HTMLTreeBuilder::processEndOfFile(AtomHTMLToken&& token)
     case InsertionMode::Text:
         parseError(token);
         if (m_tree.currentStackItem().elementName() == HTML::script)
-            notImplemented(); // mark the script element as "already started".
+            downcast<HTMLScriptElement>(m_tree.currentElement()).markAlreadyStarted();
         m_tree.openElements().pop();
         ASSERT(m_originalInsertionMode != InsertionMode::Text);
         m_insertionMode = m_originalInsertionMode;

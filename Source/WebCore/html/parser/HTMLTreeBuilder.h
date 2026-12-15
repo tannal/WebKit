@@ -61,6 +61,7 @@ public:
     void setShouldSkipLeadingNewline(bool);
 
     ~HTMLTreeBuilder();
+    void setSanitizer(Sanitizer& sanitizer) { m_tree.setSanitizer(sanitizer); }
 
     bool isParsingFragment() const;
 

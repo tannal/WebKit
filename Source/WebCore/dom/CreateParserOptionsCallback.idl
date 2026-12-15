@@ -1,0 +1,5 @@
+// Copyright (C) 2026 Contributors to the WebKit project
+// SPDX-License-Identifier: BSD-2-Clause
+
+// https://w3c.github.io/trusted-types/dist/spec/#callbackdef-createparseroptionscallback
+callback CreateParserOptionsCallback = SetHTMLUnsafeOptions? (SetHTMLUnsafeOptions options, any... arguments);

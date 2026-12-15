@@ -1,0 +1,9 @@
+
+PASS Sanitization filters SVG URL animation targets before animation starts.
+PASS The safe baseline also removes legacy WebKit event handler attributes.
+PASS Safe insertion leaves existing script contents alone.
+PASS An unterminated script at EOF remains inert even with runScripts enabled.
+PASS Sibling and child insertions preserve order and apply the safe baseline.
+PASS An invalid fragment context is rejected before mutating the tree.
+PASS An HTML shadow host in an XML document uses the HTML sanitizer and adopts the result.
+

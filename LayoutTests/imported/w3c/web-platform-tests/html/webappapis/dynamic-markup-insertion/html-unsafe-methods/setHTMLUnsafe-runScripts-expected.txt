@@ -1,0 +1,30 @@
+
+PASS Element: setHTMLUnsafe with runScripts & no shadowdom.
+PASS Element: setHTMLUnsafe with runScripts=false & no shadowdom.
+PASS Element: setHTMLUnsafe without runScripts & no shadowdom.
+PASS Element: setHTMLUnsafe with script inside declarative shadow DOM.
+PASS Element: setHTMLUnsafe with external script.
+PASS Element: setHTMLUnsafe with external async script.
+PASS Element: setHTMLUnsafe with external defer script.
+PASS Element: setHTMLUnsafe script cannot observe intermediate state.
+PASS Element: setHTMLUnsafe script can remove subsequent scripts and prevent them from running.
+PASS Element: setHTMLUnsafe script cannot observe intermediate style.
+PASS Element: sanitizer can remove scripts, which would override runScripts=true.
+PASS Element: runScripts is ignored when not "Unsafe" (setHTML).
+PASS Element: runScripts is ignored for parseHTMLUnsafe.
+PASS Element: runScripts order of operations with custom element callbacks
+PASS ShadowRoot: setHTMLUnsafe with runScripts & no shadowdom.
+PASS ShadowRoot: setHTMLUnsafe with runScripts=false & no shadowdom.
+PASS ShadowRoot: setHTMLUnsafe without runScripts & no shadowdom.
+PASS ShadowRoot: setHTMLUnsafe with script inside declarative shadow DOM.
+PASS ShadowRoot: setHTMLUnsafe with external script.
+PASS ShadowRoot: setHTMLUnsafe with external async script.
+PASS ShadowRoot: setHTMLUnsafe with external defer script.
+PASS ShadowRoot: setHTMLUnsafe script cannot observe intermediate state.
+PASS ShadowRoot: setHTMLUnsafe script can remove subsequent scripts and prevent them from running.
+PASS ShadowRoot: setHTMLUnsafe script cannot observe intermediate style.
+PASS ShadowRoot: sanitizer can remove scripts, which would override runScripts=true.
+PASS ShadowRoot: runScripts is ignored when not "Unsafe" (setHTML).
+PASS ShadowRoot: runScripts is ignored for parseHTMLUnsafe.
+PASS ShadowRoot: runScripts order of operations with custom element callbacks
+

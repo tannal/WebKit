@@ -58,7 +58,9 @@ struct HTMLConstructionSiteTask {
         Insert,
         InsertAlreadyParsedChild,
         Reparent,
+        Remove,
         TakeAllChildrenAndReparent,
+        TakeAllChildren,
     };
 
     explicit HTMLConstructionSiteTask(Operation op)
@@ -97,6 +99,7 @@ class Element;
 class HTMLFormElement;
 class HTMLTemplateElement;
 class JSCustomElementInterface;
+class Sanitizer;
 struct CustomElementConstructionData;
 
 class HTMLConstructionSite {
@@ -108,6 +111,7 @@ public:
 
     void executeQueuedTasks();
 
+    void setSanitizer(Sanitizer&);
     void setDefaultCompatibilityMode();
     void finishedParsing();
 
@@ -135,11 +139,12 @@ public:
     void insertHTMLHtmlStartTagInBody(AtomHTMLToken&&);
     void insertHTMLBodyStartTagInBody(AtomHTMLToken&&);
 
-    void reparent(HTMLElementStack::ElementRecord& newParent, HTMLElementStack::ElementRecord& child);
+    HTMLElementStack::ElementRecord* beginAdoptionAgency(HTMLElementStack::ElementRecord&);
+    HTMLElementStack::ElementRecord* reparent(HTMLElementStack::ElementRecord& newParent, HTMLElementStack::ElementRecord* child);
     // insertAlreadyParsedChild assumes that |child| has already been parsed (i.e., we're just
     // moving it around in the tree rather than parsing it for the first time). That means
     // this function doesn't call beginParsingChildren / finishParsingChildren.
-    void insertAlreadyParsedChild(HTMLStackItem& newParent, HTMLElementStack::ElementRecord& child);
+    void insertAlreadyParsedChild(HTMLStackItem& newParent, HTMLElementStack::ElementRecord* child);
     void takeAllChildrenAndReparent(HTMLStackItem& newParent, HTMLElementStack::ElementRecord& oldParent);
 
     HTMLStackItem createElementFromSavedToken(const HTMLStackItem&);
@@ -232,6 +237,12 @@ private:
     mutable HTMLFormattingElementList m_activeFormattingElements;
 
     TaskQueue m_taskQueue;
+
+    struct SanitizationState;
+    std::unique_ptr<SanitizationState> m_sanitization;
+    void adjustInsertionLocation(HTMLConstructionSiteTask&);
+    void setTokenAttributes(Element&, AtomHTMLToken&);
+    bool shouldInsert(HTMLConstructionSiteTask&);
 
     OptionSet<ParserContentPolicy> m_parserContentPolicy;
     const RefPtr<CustomElementRegistry> m_registry;

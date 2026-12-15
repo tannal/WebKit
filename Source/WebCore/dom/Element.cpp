@@ -142,6 +142,7 @@
 #include "SVGNames.h"
 #include "SVGSVGElement.h"
 #include "SVGScriptElement.h"
+#include "Sanitizer.h"
 #include "ScriptDisallowedScope.h"
 #include "ScrollIntoViewOptions.h"
 #include "ScrollLatchingController.h"
@@ -4636,7 +4637,8 @@ String Element::outerHTML() const
 
 ExceptionOr<void> Element::setOuterHTML(Variant<Ref<TrustedHTML>, String>&& html)
 {
-    auto stringValueHolder = trustedTypeCompliantString(protect(document().contextDocument()), WTF::move(html), "Element outerHTML"_s);
+    SetHTMLUnsafeOptions options;
+    auto stringValueHolder = Sanitizer::compliantLegacyHTML(protect(document()), WTF::move(html), "Element outerHTML"_s, options);
 
     if (stringValueHolder.hasException())
         return stringValueHolder.releaseException();
@@ -4655,7 +4657,9 @@ ExceptionOr<void> Element::setOuterHTML(Variant<Ref<TrustedHTML>, String>&& html
     RefPtr previous = previousSibling();
     RefPtr next = nextSibling();
 
-    auto fragment = createFragmentForInnerOuterHTML(*contextElement, stringValueHolder.releaseReturnValue(), { ParserContentPolicy::AllowScriptingContent }, protect(CustomElementRegistry::registryForElement(*contextElement)), contextElement->usesNullCustomElementRegistry() ? CustomElementRegistryKind::Null : CustomElementRegistryKind::Window);
+    auto fragment = options.sanitizer || options.runScripts
+        ? Sanitizer::parseLegacyFragment(*contextElement, *contextElement, stringValueHolder.returnValue(), WTF::move(options))
+        : createFragmentForInnerOuterHTML(*contextElement, stringValueHolder.releaseReturnValue(), { ParserContentPolicy::AllowScriptingContent }, protect(CustomElementRegistry::registryForElement(*contextElement)), contextElement->usesNullCustomElementRegistry() ? CustomElementRegistryKind::Null : CustomElementRegistryKind::Window);
     if (fragment.hasException())
         return fragment.releaseException();
 
@@ -4679,12 +4683,24 @@ ExceptionOr<void> Element::setOuterHTML(Variant<Ref<TrustedHTML>, String>&& html
 
 ExceptionOr<void> Element::setInnerHTML(Variant<Ref<TrustedHTML>, String>&& html)
 {
-    auto stringValueHolder = trustedTypeCompliantString(protect(document().contextDocument()), WTF::move(html), "Element innerHTML"_s);
+    SetHTMLUnsafeOptions options;
+    auto stringValueHolder = Sanitizer::compliantLegacyHTML(protect(document()), WTF::move(html), "Element innerHTML"_s, options);
 
     if (stringValueHolder.hasException())
         return stringValueHolder.releaseException();
 
-    return replaceChildrenWithMarkup(stringValueHolder.releaseReturnValue(), { });
+    if (options.sanitizer) {
+        auto fragment = Sanitizer::parseLegacyFragment(*this, *this, stringValueHolder.returnValue(), WTF::move(options));
+        if (fragment.hasException())
+            return fragment.releaseException();
+        if (auto* templateElement = dynamicDowncast<HTMLTemplateElement>(*this))
+            return replaceChildrenWithFragment(protect(templateElement->content()), fragment.releaseReturnValue());
+        return replaceChildrenWithFragment(*this, fragment.releaseReturnValue());
+    }
+    OptionSet<ParserContentPolicy> policy;
+    if (options.runScripts)
+        policy.add(ParserContentPolicy::DoNotMarkAlreadyStarted);
+    return replaceChildrenWithMarkup(stringValueHolder.releaseReturnValue(), policy);
 }
 
 String Element::innerText()
@@ -6419,12 +6435,26 @@ ExceptionOr<void> Element::insertAdjacentHTML(const String& where, const String&
 
 ExceptionOr<void> Element::insertAdjacentHTML(const String& where, Variant<Ref<TrustedHTML>, String>&& markup)
 {
-    auto stringValueHolder = trustedTypeCompliantString(protect(document().contextDocument()), WTF::move(markup), "Element insertAdjacentHTML"_s);
+    SetHTMLUnsafeOptions options;
+    auto stringValueHolder = Sanitizer::compliantLegacyHTML(protect(document()), WTF::move(markup), "Element insertAdjacentHTML"_s, options);
 
     if (stringValueHolder.hasException())
         return stringValueHolder.releaseException();
 
-    return insertAdjacentHTML(where, stringValueHolder.releaseReturnValue(), nullptr);
+    if (!options.sanitizer && !options.runScripts)
+        return insertAdjacentHTML(where, stringValueHolder.releaseReturnValue(), nullptr);
+
+    auto context = contextElementForInsertion(where, *this);
+    if (context.hasException())
+        return context.releaseException();
+    Ref element = context.releaseReturnValue();
+    auto fragment = Sanitizer::parseLegacyFragment(element, element, stringValueHolder.returnValue(), WTF::move(options));
+    if (fragment.hasException())
+        return fragment.releaseException();
+    auto result = insertAdjacent(where, fragment.releaseReturnValue());
+    if (result.hasException())
+        return result.releaseException();
+    return { };
 }
 
 ExceptionOr<void> Element::insertAdjacentText(const String& where, String&& text)

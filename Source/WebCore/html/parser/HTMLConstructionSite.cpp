@@ -57,6 +57,7 @@
 #include "NotImplemented.h"
 #include "ProcessingInstruction.h"
 #include "SVGElementInlines.h"
+#include "Sanitizer.h"
 #include "Settings.h"
 #include "ShadowRoot.h"
 #include "ShadowRootMode.h"
@@ -64,6 +65,7 @@
 #include "Text.h"
 #include "UserScriptTypes.h"
 #include <unicode/ubrk.h>
+#include <wtf/TZoneMallocInlines.h>
 #include <wtf/text/TextBreakIterator.h>
 
 namespace WebCore {
@@ -80,9 +82,52 @@ static inline void setAttributes(Element& element, Vector<Attribute>& attributes
     element.setHasDuplicateAttribute(hasDuplicateAttribute == HasDuplicateAttribute::Yes);
 }
 
-static inline void setAttributes(Element& element, AtomHTMLToken& token, OptionSet<ParserContentPolicy> parserContentPolicy)
+struct HTMLConstructionSite::SanitizationState {
+    WTF_MAKE_TZONE_ALLOCATED_INLINE(SanitizationState);
+public:
+    explicit SanitizationState(Sanitizer& sanitizer)
+        : sanitizer(sanitizer)
+    {
+    }
+
+    struct Location {
+        RefPtr<ContainerNode> parent;
+        RefPtr<Node> nextChild;
+    };
+
+    void resolvePendingRedirects(ContainerNode& parent, Node* nextChild = nullptr)
+    {
+        for (auto& element : pendingRedirects)
+            redirects.set(element.ptr(), Location { &parent, nextChild });
+        pendingRedirects.clear();
+    }
+
+    Vector<Ref<Element>> pendingRedirects;
+    Ref<Sanitizer> sanitizer;
+    HashMap<RefPtr<ContainerNode>, Location> redirects;
+};
+
+void HTMLConstructionSite::setSanitizer(Sanitizer& sanitizer)
 {
-    setAttributes(element, token.attributes(), token.hasDuplicateAttribute() ? HasDuplicateAttribute::Yes : HasDuplicateAttribute::No, parserContentPolicy);
+    ASSERT(!m_sanitization);
+    m_sanitization = makeUnique<SanitizationState>(sanitizer);
+}
+
+void HTMLConstructionSite::setTokenAttributes(Element& element, AtomHTMLToken& token)
+{
+    auto duplicate = token.hasDuplicateAttribute() ? HasDuplicateAttribute::Yes : HasDuplicateAttribute::No;
+    if (!m_sanitization) [[likely]] {
+        setAttributes(element, token.attributes(), duplicate, m_parserContentPolicy);
+        return;
+    }
+
+    // Preserve the token for active formatting element reconstruction and
+    // Noah's Ark comparisons, which use the original, unfiltered attributes.
+    auto attributes = token.attributes();
+    attributes.removeAllMatching([&](auto& attribute) {
+        return !m_sanitization->sanitizer->allowsAttribute(element.tagQName(), attribute);
+    });
+    setAttributes(element, attributes, duplicate, m_parserContentPolicy);
 }
 
 static bool LEGACY_NODELETE hasImpliedEndTag(const HTMLStackItem& item)
@@ -145,6 +190,45 @@ static inline void resolveFosterSite(HTMLConstructionSiteTask& task)
         task.parent = WTF::move(referenceParent);
     else
         task.nextChild = nullptr;
+}
+
+// https://html.spec.whatwg.org/multipage/parsing.html#adjusted-insertion-location
+void HTMLConstructionSite::adjustInsertionLocation(HTMLConstructionSiteTask& task)
+{
+    resolveFosterSite(task);
+    auto it = m_sanitization->redirects.find(task.parent);
+    if (it != m_sanitization->redirects.end()) {
+        task.parent = it->value.parent;
+        task.nextChild = it->value.nextChild;
+    }
+}
+
+bool HTMLConstructionSite::shouldInsert(HTMLConstructionSiteTask& task)
+{
+    adjustInsertionLocation(task);
+    auto& sanitizer = m_sanitization->sanitizer;
+    if (is<Comment>(*task.child))
+        return sanitizer->allowsComments();
+    if (auto* instruction = dynamicDowncast<ProcessingInstruction>(*task.child))
+        return sanitizer->allowsProcessingInstruction(instruction->target());
+    RefPtr element = dynamicDowncast<Element>(task.child);
+    if (!element)
+        return true;
+
+    // Even discarded elements stay on the stack of open elements. Leaving
+    // them detached discards their subtrees without changing tokenizer state.
+    switch (sanitizer->action(element->tagQName())) {
+    case Sanitizer::Action::Keep:
+        return true;
+    case Sanitizer::Action::ReplaceWithChildren:
+        // A template's contents are in a separate fragment, not its children.
+        if (!is<HTMLTemplateElement>(*element))
+            m_sanitization->redirects.set(element.get(), SanitizationState::Location { task.parent, task.nextChild });
+        return false;
+    case Sanitizer::Action::Remove:
+        return false;
+    }
+    RELEASE_ASSERT_NOT_REACHED();
 }
 
 static inline void insert(HTMLConstructionSiteTask& task)
@@ -217,14 +301,15 @@ static inline void executeInsertAlreadyParsedChildTask(HTMLConstructionSiteTask&
 
 static inline void executeTakeAllChildrenAndReparentTask(HTMLConstructionSiteTask& task)
 {
-    ASSERT(task.operation == HTMLConstructionSiteTask::TakeAllChildrenAndReparent);
+    ASSERT(task.operation == HTMLConstructionSiteTask::TakeAllChildrenAndReparent || task.operation == HTMLConstructionSiteTask::TakeAllChildren);
     ASSERT(!task.nextChild);
 
     RefPtr furthestBlock = task.oldParent();
     protect(task.parent)->takeAllChildrenFrom(furthestBlock.get());
 
     RELEASE_ASSERT(!task.parent->parentNode());
-    furthestBlock->parserAppendChild(protect(*task.parent));
+    if (task.operation == HTMLConstructionSiteTask::TakeAllChildrenAndReparent)
+        furthestBlock->parserAppendChild(protect(*task.parent));
 }
 
 static inline void executeTask(HTMLConstructionSiteTask& task)
@@ -237,9 +322,14 @@ static inline void executeTask(HTMLConstructionSiteTask& task)
     case HTMLConstructionSiteTask::InsertAlreadyParsedChild:
         executeInsertAlreadyParsedChildTask(task);
         return;
+    case HTMLConstructionSiteTask::Remove:
+        if (RefPtr parent = task.child->parentNode())
+            parent->parserRemoveChild(protect(*task.child));
+        return;
     case HTMLConstructionSiteTask::Reparent:
         executeReparentTask(task);
         return;
+    case HTMLConstructionSiteTask::TakeAllChildren:
     case HTMLConstructionSiteTask::TakeAllChildrenAndReparent:
         executeTakeAllChildrenAndReparentTask(task);
         return;
@@ -281,8 +371,17 @@ void HTMLConstructionSite::executeQueuedTasks()
     // re-enters the parser.
     TaskQueue queue = WTF::move(m_taskQueue);
 
-    for (auto& task : queue)
+    for (auto& task : queue) {
+        if (m_sanitization && task.operation == HTMLConstructionSiteTask::Insert && !shouldInsert(task)) {
+            if (RefPtr element = dynamicDowncast<Element>(task.child)) {
+                element->beginParsingChildren();
+                if (task.selfClosing)
+                    element->finishParsingChildren();
+            }
+            continue;
+        }
         executeTask(task);
+    }
 
     // We might be detached now.
 }
@@ -336,7 +435,7 @@ void HTMLConstructionSite::dispatchDocumentElementAvailableIfNeeded()
 void HTMLConstructionSite::insertHTMLHtmlStartTagBeforeHTML(AtomHTMLToken&& token)
 {
     auto element = HTMLHtmlElement::create(protect(m_document));
-    setAttributes(element, token, m_parserContentPolicy);
+    setTokenAttributes(element, token);
     attachLater(protect(m_attachmentRoot), element.copyRef());
     m_openElements.pushHTMLHtmlElement(HTMLStackItem(element.copyRef(), WTF::move(token)));
 
@@ -350,6 +449,8 @@ void HTMLConstructionSite::mergeAttributesFromTokenIntoElement(AtomHTMLToken&& t
         element.stripScriptingAttributes(token.attributes());
 
     for (auto& tokenAttribute : token.attributes()) {
+        if (m_sanitization && !m_sanitization->sanitizer->allowsAttribute(element.tagQName(), tokenAttribute))
+            continue;
         auto& attributeName = tokenAttribute.name();
         if (attributeName == nonceAttr) [[unlikely]] {
             if (element.hasAttributeWithoutSynchronization(nonceAttr) || !element.nonce().isEmpty())
@@ -594,7 +695,8 @@ void HTMLConstructionSite::insertHTMLElement(AtomHTMLToken&& token)
 
 void HTMLConstructionSite::insertHTMLTemplateElement(AtomHTMLToken&& token)
 {
-    if (m_parserContentPolicy.contains(ParserContentPolicy::AllowDeclarativeShadowRoots)) {
+    if (m_parserContentPolicy.contains(ParserContentPolicy::AllowDeclarativeShadowRoots)
+        && (!m_sanitization || (m_sanitization->sanitizer->action(templateTag) == Sanitizer::Action::Keep && !m_sanitization->redirects.contains(&currentNode())))) {
         std::optional<ShadowRootMode> mode;
         auto delegatesFocus = ShadowRootDelegatesFocus::No;
         auto clonable = ShadowRootClonable::No;
@@ -603,6 +705,8 @@ void HTMLConstructionSite::insertHTMLTemplateElement(AtomHTMLToken&& token)
         String referenceTarget;
         auto registryKind = Element::CustomElementRegistryKind::Window;
         for (auto& attribute : token.attributes()) {
+            if (m_sanitization && !m_sanitization->sanitizer->allowsAttribute(templateTag, attribute))
+                continue;
             if (attribute.name() == HTMLNames::shadowrootmodeAttr)
                 mode = parseShadowRootMode(attribute.value());
             else if (attribute.name() == HTMLNames::shadowrootdelegatesfocusAttr)
@@ -683,7 +787,7 @@ void HTMLConstructionSite::insertScriptElement(AtomHTMLToken&& token)
     const bool parserInserted = !m_parserContentPolicy.contains(ParserContentPolicy::DoNotMarkAlreadyStarted);
     const bool alreadyStarted = m_isParsingFragment && parserInserted;
     SUPPRESS_UNCOUNTED_ARG auto element = HTMLScriptElement::create(scriptTag, ownerDocumentForCurrentNode(), parserInserted, alreadyStarted);
-    setAttributes(element, token, m_parserContentPolicy);
+    setTokenAttributes(element, token);
     if (scriptingContentIsAllowed(m_parserContentPolicy))
         attachLater(protect(currentNode()), element.copyRef());
     m_openElements.push(HTMLStackItem(WTF::move(element), WTF::move(token)));
@@ -732,6 +836,11 @@ static ALWAYS_INLINE unsigned findBreakIndex(const String& string, unsigned curr
 
 void HTMLConstructionSite::insertTextNode(const String& characters)
 {
+    // Text insertion runs inline. An implied body or a just-reconstructed
+    // formatting element may still have a pending insertion that redirects it.
+    if (m_sanitization)
+        executeQueuedTasks();
+
     HTMLConstructionSiteTask task(HTMLConstructionSiteTask::Insert);
     task.parent = currentNode();
 
@@ -740,6 +849,9 @@ void HTMLConstructionSite::insertTextNode(const String& characters)
         // The parent is read below and these tasks run inline, so resolve now rather than in insert().
         resolveFosterSite(task);
     }
+
+    if (m_sanitization)
+        adjustInsertionLocation(task);
 
     unsigned currentPosition = 0;
     unsigned lengthLimit = shouldUseLengthLimit(*task.parent) ? Text::defaultLengthLimit : std::numeric_limits<unsigned>::max();
@@ -792,23 +904,60 @@ void HTMLConstructionSite::insertTextNode(const String& characters)
     }
 }
 
-void HTMLConstructionSite::reparent(HTMLElementStack::ElementRecord& newParent, HTMLElementStack::ElementRecord& child)
+// The adoption agency can recreate formatting elements and move nodes after
+// their initial insertion. Redirect unwrapped elements once their new insertion
+// location is known, and never move a removed subtree back into the document.
+HTMLElementStack::ElementRecord* HTMLConstructionSite::beginAdoptionAgency(HTMLElementStack::ElementRecord& block)
 {
-    HTMLConstructionSiteTask task(HTMLConstructionSiteTask::Reparent);
-    task.parent = newParent.node();
-    task.child = child.element();
-    m_taskQueue.append(WTF::move(task));
+    if (!m_sanitization)
+        return &block;
+    auto action = m_sanitization->sanitizer->action(block.element().tagQName());
+    if (action == Sanitizer::Action::ReplaceWithChildren)
+        m_sanitization->pendingRedirects.append(block.element());
+    return action == Sanitizer::Action::Keep ? &block : nullptr;
 }
 
-void HTMLConstructionSite::insertAlreadyParsedChild(HTMLStackItem& newParent, HTMLElementStack::ElementRecord& child)
+HTMLElementStack::ElementRecord* HTMLConstructionSite::reparent(HTMLElementStack::ElementRecord& newParent, HTMLElementStack::ElementRecord* child)
+{
+    if (m_sanitization) {
+        auto action = m_sanitization->sanitizer->action(newParent.element().tagQName());
+        if (action == Sanitizer::Action::ReplaceWithChildren) {
+            m_sanitization->pendingRedirects.append(newParent.element());
+            return child;
+        }
+        m_sanitization->resolvePendingRedirects(newParent.node());
+        if (action == Sanitizer::Action::Remove) {
+            if (child) {
+                HTMLConstructionSiteTask task(HTMLConstructionSiteTask::Remove);
+                task.child = child->element();
+                m_taskQueue.append(WTF::move(task));
+            }
+            return nullptr;
+        }
+    }
+    if (child) {
+        HTMLConstructionSiteTask task(HTMLConstructionSiteTask::Reparent);
+        task.parent = newParent.node();
+        task.child = child->element();
+        m_taskQueue.append(WTF::move(task));
+    }
+    return &newParent;
+}
+
+void HTMLConstructionSite::insertAlreadyParsedChild(HTMLStackItem& newParent, HTMLElementStack::ElementRecord* child)
 {
     HTMLConstructionSiteTask task(HTMLConstructionSiteTask::InsertAlreadyParsedChild);
-    if (causesFosterParenting(newParent)) {
+    if (causesFosterParenting(newParent))
         recordFosterSite(task);
-        ASSERT(task.parent);
-    } else
+    else
         task.parent = newParent.node();
-    task.child = child.element();
+    if (m_sanitization) {
+        adjustInsertionLocation(task);
+        m_sanitization->resolvePendingRedirects(*task.parent, task.nextChild.get());
+    }
+    if (!child)
+        return;
+    task.child = child->element();
     m_taskQueue.append(WTF::move(task));
 }
 
@@ -817,6 +966,39 @@ void HTMLConstructionSite::takeAllChildrenAndReparent(HTMLStackItem& newParent, 
     HTMLConstructionSiteTask task(HTMLConstructionSiteTask::TakeAllChildrenAndReparent);
     task.parent = newParent.node();
     task.child = oldParent.node();
+    if (m_sanitization) {
+        auto action = m_sanitization->sanitizer->action(newParent.element().tagQName());
+        HTMLConstructionSiteTask location(HTMLConstructionSiteTask::InsertAlreadyParsedChild);
+        location.parent = oldParent.node();
+        adjustInsertionLocation(location);
+        if (action == Sanitizer::Action::ReplaceWithChildren)
+            m_sanitization->redirects.set(&newParent.node(), SanitizationState::Location { location.parent, location.nextChild });
+
+        // The outer loop can stop after eight iterations, leaving unwrapped
+        // descendants on the stack. Their subsequent text must follow the
+        // newly inserted formatting element instead of the former block.
+        SanitizationState::Location destination { &newParent.node(), nullptr };
+        if (action == Sanitizer::Action::ReplaceWithChildren)
+            destination = { location.parent, location.nextChild };
+        auto* firstRedirect = &m_openElements.topRecord();
+        for (auto* record = firstRedirect; record != &oldParent; record = record->next()) {
+            if (!m_sanitization->redirects.contains(&record->node()))
+                firstRedirect = record->next();
+        }
+        for (auto* record = firstRedirect; record != &oldParent; record = record->next())
+            m_sanitization->redirects.set(&record->node(), destination);
+
+        if (action == Sanitizer::Action::ReplaceWithChildren)
+            return;
+        if (action == Sanitizer::Action::Remove)
+            task.operation = HTMLConstructionSiteTask::TakeAllChildren;
+        else if (location.parent != &oldParent.node()) {
+            // Children of an unwrapped block were inserted at its destination.
+            location.child = newParent.node();
+            m_taskQueue.append(WTF::move(location));
+            return;
+        }
+    }
     m_taskQueue.append(WTF::move(task));
 }
 
@@ -840,7 +1022,7 @@ static inline QualifiedName qualifiedNameForHTMLTag(const AtomHTMLToken& token)
 Ref<Element> HTMLConstructionSite::createElement(AtomHTMLToken& token, const AtomString& namespaceURI)
 {
     SUPPRESS_UNCOUNTED_ARG auto element = ownerDocumentForCurrentNode().createElement(qualifiedNameForTag(token, namespaceURI), true);
-    setAttributes(element, token, m_parserContentPolicy);
+    setTokenAttributes(element, token);
     return element;
 }
 
@@ -881,6 +1063,8 @@ std::tuple<RefPtr<HTMLElement>, RefPtr<JSCustomElementInterface>, RefPtr<CustomE
     Ref ownerDocument = treeScope->documentScope();
     RefPtr element = HTMLElementFactory::createKnownElement(token.tagName(), ownerDocument, true);
     RefPtr<CustomElementRegistry> registry = m_openElements.stackDepth() > 1 ? RefPtr { registryForCurrentNode(protect(currentNode()), treeScope) } : m_registry;
+    if (m_sanitization && m_sanitization->sanitizer->action(qualifiedNameForHTMLTag(token)) != Sanitizer::Action::Keep)
+        registry = nullptr;
     if (!element) [[unlikely]] {
         RefPtr elementInterface = registry ? registry->findInterface(token.name()) : nullptr;
         if (elementInterface) [[unlikely]] {
@@ -915,7 +1099,8 @@ std::tuple<RefPtr<HTMLElement>, RefPtr<JSCustomElementInterface>, RefPtr<CustomE
     if (registry && registry->isScoped() && registry != treeScope->customElementRegistry()) [[unlikely]]
         CustomElementRegistry::addToScopedCustomElementRegistryMap(*element, *registry);
 
-    if (form() && !m_openElements.containsTemplateElement()) {
+    if (form() && !m_openElements.containsTemplateElement()
+        && (!m_sanitization || m_sanitization->sanitizer->action(formTag) == Sanitizer::Action::Keep)) {
         if (auto* formAssociated = element->asFormAssociatedElement())
             formAssociated->setFormSetByParser(form());
     }
@@ -930,7 +1115,7 @@ std::tuple<RefPtr<HTMLElement>, RefPtr<JSCustomElementInterface>, RefPtr<CustomE
             imageElement->setPictureElement(currentPictureElement.get());
     }
 
-    setAttributes(*element, token, m_parserContentPolicy);
+    setTokenAttributes(*element, token);
     return { element, nullptr, nullptr };
 }
 

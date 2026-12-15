@@ -26,6 +26,7 @@
 #pragma once
 
 #include "CreateHTMLCallback.h"
+#include "CreateParserOptionsCallback.h"
 #include "CreateScriptCallback.h"
 #include "CreateScriptURLCallback.h"
 
@@ -33,6 +34,7 @@ namespace WebCore {
 
 struct TrustedTypePolicyOptions {
     const RefPtr<CreateHTMLCallback> createHTML;
+    const RefPtr<CreateParserOptionsCallback> createParserOptions;
     const RefPtr<CreateScriptCallback> createScript;
     const RefPtr<CreateScriptURLCallback> createScriptURL;
 };

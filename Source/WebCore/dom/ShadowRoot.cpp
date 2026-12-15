@@ -44,6 +44,7 @@
 #endif
 #include "LocalDOMWindow.h"
 #include "RenderElement.h"
+#include "Sanitizer.h"
 #include "SerializedNode.h"
 #include "Settings.h"
 #include "SlotAssignment.h"
@@ -270,12 +271,22 @@ String ShadowRoot::innerHTML() const
 
 ExceptionOr<void> ShadowRoot::setInnerHTML(Variant<Ref<TrustedHTML>, String>&& html)
 {
-    auto stringValueHolder = trustedTypeCompliantString(protect(document().contextDocument()), WTF::move(html), "ShadowRoot innerHTML"_s);
+    SetHTMLUnsafeOptions options;
+    auto stringValueHolder = Sanitizer::compliantLegacyHTML(protect(document()), WTF::move(html), "ShadowRoot innerHTML"_s, options);
 
     if (stringValueHolder.hasException())
         return stringValueHolder.releaseException();
 
-    return replaceChildrenWithMarkup(stringValueHolder.releaseReturnValue(), { });
+    if (options.sanitizer) {
+        auto fragment = Sanitizer::parseLegacyFragment(*this, *protect(host()), stringValueHolder.returnValue(), WTF::move(options));
+        if (fragment.hasException())
+            return fragment.releaseException();
+        return replaceChildrenWithFragment(*this, fragment.releaseReturnValue());
+    }
+    OptionSet<ParserContentPolicy> policy;
+    if (options.runScripts)
+        policy.add(ParserContentPolicy::DoNotMarkAlreadyStarted);
+    return replaceChildrenWithMarkup(stringValueHolder.releaseReturnValue(), policy);
 }
 
 Ref<Node> ShadowRoot::cloneNodeInternal(Document& document, CloningOperation type, CustomElementRegistry*) const

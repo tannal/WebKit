@@ -25,6 +25,7 @@
 
 dictionary TrustedTypePolicyOptions {
     CreateHTMLCallback createHTML;
+    [EnabledBySetting=SanitizerAPIEnabled] CreateParserOptionsCallback createParserOptions;
     CreateScriptCallback createScript;
     CreateScriptURLCallback createScriptURL;
 };

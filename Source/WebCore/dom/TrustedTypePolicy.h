@@ -37,6 +37,7 @@
 namespace WebCore {
 
 class TrustedHTML;
+class TrustedHTMLParserOptions;
 class TrustedScript;
 class TrustedScriptURL;
 class WebCoreOpaqueRoot;
@@ -57,6 +58,9 @@ public:
     ExceptionOr<Ref<TrustedScript>> createScript(const String& input, FixedVector<JSC::Strong<JSC::Unknown>>&&);
     ExceptionOr<Ref<TrustedScriptURL>> createScriptURL(const String& input, FixedVector<JSC::Strong<JSC::Unknown>>&&);
     ExceptionOr<String> getPolicyValue(TrustedType trustedTypeName, const String& input, FixedVector<JSC::Strong<JSC::Unknown>>&&, IfMissing = IfMissing::Throw);
+    bool hasCreateParserOptions() const { return m_options.createParserOptions && m_options.createParserOptions->hasCallback(); }
+    ExceptionOr<Ref<TrustedHTMLParserOptions>> createParserOptions(SetHTMLUnsafeOptions&&, FixedVector<JSC::Strong<JSC::Unknown>>&&);
+    ExceptionOr<RefPtr<TrustedHTMLParserOptions>> getParserOptions(SetHTMLUnsafeOptions&&, FixedVector<JSC::Strong<JSC::Unknown>>&&);
     const String& name() const { return m_name; }
 
     template<typename Visitor> void visitAdditionalChildrenInGCThread(Visitor&);

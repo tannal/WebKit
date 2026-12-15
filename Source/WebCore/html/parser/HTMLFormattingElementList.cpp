@@ -85,8 +85,9 @@ void HTMLFormattingElementList::swapTo(Ref<Element> oldElement, HTMLStackItem&& 
         return;
     }
     size_t index = &bookmark.mark() - &first();
-    ASSERT_WITH_SECURITY_IMPLICATION(index <= size());
-    m_entries.insert(index, WTF::move(newItem));
+    RELEASE_ASSERT_WITH_SECURITY_IMPLICATION(index < size());
+    // A moved bookmark points at the entry immediately before the insertion.
+    m_entries.insert(index + 1, WTF::move(newItem));
     remove(oldElement);
 }
 

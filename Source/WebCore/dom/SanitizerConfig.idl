@@ -1,0 +1,18 @@
+// Copyright (C) 2026 Contributors to the WebKit project
+// SPDX-License-Identifier: BSD-2-Clause
+
+// https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization
+
+[JSGenerateToJSObject, JSGenerateToNativeObject]
+dictionary SanitizerConfig {
+    sequence<(DOMString or SanitizerElementNamespaceWithAttributes)> elements;
+    sequence<(DOMString or SanitizerElementNamespace)> removeElements;
+    sequence<(DOMString or SanitizerElementNamespace)> replaceWithChildrenElements;
+    sequence<(DOMString or SanitizerProcessingInstruction)> processingInstructions;
+    sequence<(DOMString or SanitizerProcessingInstruction)> removeProcessingInstructions;
+    sequence<(DOMString or SanitizerAttributeNamespace)> attributes;
+    sequence<(DOMString or SanitizerAttributeNamespace)> removeAttributes;
+    boolean comments;
+    boolean dataAttributes;
+    boolean javascriptURLs;
+};

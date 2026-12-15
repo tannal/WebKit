@@ -43,6 +43,7 @@ class HTMLParserScheduler;
 class HTMLPreloadScanner;
 class HTMLScriptRunner;
 class HTMLTreeBuilder;
+class Sanitizer;
 class HTMLResourcePreloader;
 class PumpSession;
 
@@ -63,7 +64,8 @@ public:
 
     HTMLDocumentParser* asHTMLDocumentParser() final { return this; }
 
-    static void parseDocumentFragment(const String&, DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy> = { ParserContentPolicy::AllowScriptingContent }, CustomElementRegistry* = nullptr);
+    void setSanitizer(Sanitizer&);
+    static void parseDocumentFragment(const String&, DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy> = { ParserContentPolicy::AllowScriptingContent }, CustomElementRegistry* = nullptr, Sanitizer* = nullptr);
 
     // For HTMLParserScheduler.
     void resumeParsingAfterYield();
@@ -85,8 +87,8 @@ protected:
     HTMLTreeBuilder& treeBuilder() LIFETIME_BOUND { return m_treeBuilder; }
 
 private:
-    HTMLDocumentParser(DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy>, CustomElementRegistry*);
-    static Ref<HTMLDocumentParser> create(DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy>, CustomElementRegistry* = nullptr);
+    HTMLDocumentParser(DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy>, CustomElementRegistry*, Sanitizer*);
+    static Ref<HTMLDocumentParser> create(DocumentFragment&, Element& contextElement, OptionSet<ParserContentPolicy>, CustomElementRegistry*, Sanitizer*);
 
     // DocumentParser
     void detach() final;

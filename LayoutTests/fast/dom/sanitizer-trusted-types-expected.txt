@@ -1,0 +1,8 @@
+CONSOLE MESSAGE: This requires a TrustedHTMLParserOptions value else it violates the following Content Security Policy directive: "require-trusted-types-for 'script'"
+CONSOLE MESSAGE: This requires a TrustedHTMLParserOptions value else it violates the following Content Security Policy directive: "require-trusted-types-for 'script'"
+CONSOLE MESSAGE: This requires a TrustedHTMLParserOptions value else it violates the following Content Security Policy directive: "require-trusted-types-for 'script'"
+
+PASS TrustedHTML alone does not authorize parser options that change the resulting tree.
+PASS ShadowRoot and Document check nonempty sanitizer options before parsing.
+PASS A named parser policy accepts omitted options and snapshots the returned configuration.
+

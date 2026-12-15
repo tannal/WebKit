@@ -1,0 +1,42 @@
+<!DOCTYPE html><!-- webkit-test-runner [ SanitizerAPIEnabled=true TrustedTypesEnabled=true ] -->
+<meta http-equiv="Content-Security-Policy" content="require-trusted-types-for 'script'">
+<script src="../../resources/testharness.js"></script>
+<script src="../../resources/testharnessreport.js"></script>
+<body>
+<script>
+const policy = trustedTypes.createPolicy("markup", { createHTML: input => input });
+const html = policy.createHTML("<b>text</b>");
+const options = { sanitizer: { replaceWithChildrenElements: ["b"] } };
+
+test(() => {
+    const div = document.createElement("div");
+    div.setHTMLUnsafe(html, { sanitizer: {} });
+    assert_equals(div.innerHTML, "<b>text</b>");
+    assert_throws_js(TypeError, () => div.setHTMLUnsafe(html, options));
+    assert_equals(div.innerHTML, "<b>text</b>");
+    div.setHTML("<b>text</b>", options);
+    assert_equals(div.innerHTML, "text");
+}, "TrustedHTML alone does not authorize parser options that change the resulting tree.");
+
+test(() => {
+    const root = document.createElement("div").attachShadow({ mode: "open" });
+    assert_throws_js(TypeError, () => root.setHTMLUnsafe(html, options));
+    assert_throws_js(TypeError, () => Document.parseHTMLUnsafe(html, options));
+    assert_equals(root.childNodes.length, 0);
+}, "ShadowRoot and Document check nonempty sanitizer options before parsing.");
+
+test(() => {
+    let policyInput;
+    const parserPolicy = trustedTypes.createPolicy("parser", {
+        createParserOptions(options) {
+            policyInput = options;
+            return { sanitizer: { removeElements: ["i"] } };
+        }
+    });
+    const vetted = parserPolicy.createParserOptions();
+    assert_false(policyInput.runScripts);
+    const div = document.createElement("div");
+    div.setHTMLUnsafe("<i>discarded</i><b>retained</b>", vetted);
+    assert_equals(div.innerHTML, "<b>retained</b>");
+}, "A named parser policy accepts omitted options and snapshots the returned configuration.");
+</script>

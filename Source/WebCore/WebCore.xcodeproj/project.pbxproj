@@ -104,6 +104,15 @@
 		053F6589A66D76BEEA136C23 /* PortalTransform.h in Headers */ = {isa = PBXBuildFile; fileRef = 329D390B53E4795024178E9D /* PortalTransform.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		0562F9611573F88F0031CA16 /* PlatformLayer.h in Headers */ = {isa = PBXBuildFile; fileRef = 0562F9601573F88F0031CA16 /* PlatformLayer.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		056A7AC8256C4F48002F9DDC /* ShadowRootInit.h in Headers */ = {isa = PBXBuildFile; fileRef = 054E3A33256C3BD90072C5B9 /* ShadowRootInit.h */; };
+		4593356CF31912743677731A /* Sanitizer.h in Headers */ = {isa = PBXBuildFile; fileRef = 34FEFC064F86EE9D59D259B4 /* Sanitizer.h */; };
+		D398CF0F2FC68BE1ABF6E638 /* SanitizerAttributeNamespace.h in Headers */ = {isa = PBXBuildFile; fileRef = 21F8807A7577085F0378EA30 /* SanitizerAttributeNamespace.h */; };
+		EEB92E5A1CC34CDFC592EFE0 /* SanitizerConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = B5A42B8123E3747990325F65 /* SanitizerConfig.h */; };
+		5C3538A814792CB962118155 /* SanitizerElementNamespace.h in Headers */ = {isa = PBXBuildFile; fileRef = 24E46B3C38478CB0BE88F137 /* SanitizerElementNamespace.h */; };
+		C67F11CCD3A8B1AC453BC8FF /* SanitizerElementNamespaceWithAttributes.h in Headers */ = {isa = PBXBuildFile; fileRef = AB91AACA339C56AF77533D51 /* SanitizerElementNamespaceWithAttributes.h */; };
+		6E9E082A5628AA9D652A33D1 /* SanitizerPresets.h in Headers */ = {isa = PBXBuildFile; fileRef = 58A475F163A6F0AB73A47AC3 /* SanitizerPresets.h */; };
+		1853BC5309C65AA9CF2148DE /* SanitizerProcessingInstruction.h in Headers */ = {isa = PBXBuildFile; fileRef = CF835D7F34D63F559D50613D /* SanitizerProcessingInstruction.h */; };
+		EF9BA4CF0CCDF001DCC9B7D4 /* SetHTMLOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = AAF2F27CC78FE4F24A60338D /* SetHTMLOptions.h */; };
+		C93B8B03A2A516AFC62491D1 /* SetHTMLUnsafeOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = EA101467FCB37B75523132B5 /* SetHTMLUnsafeOptions.h */; };
 		056A7AC8256C4F48002F9DDF /* GetHTMLOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 054E3A33256C3BD90072C5BF /* GetHTMLOptions.h */; };
 		05D4770FFFB4C18C6BA6928F /* QuirkMatchPattern.h in Headers */ = {isa = PBXBuildFile; fileRef = 05D4770EFFB4C18C6BA6928E /* QuirkMatchPattern.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		05D47712FFB4C18C6BA69292 /* QuirkTable.h in Headers */ = {isa = PBXBuildFile; fileRef = 05D47711FFB4C18C6BA69291 /* QuirkTable.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -698,6 +707,15 @@
 		1AC900C31943C0FC008625B5 /* HTTPHeaderNames.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1AC900C01943C0A0008625B5 /* HTTPHeaderNames.cpp */; };
 		1ACADD791880D91C00D8B71D /* ProgressTrackerClient.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACADD781880D91C00D8B71D /* ProgressTrackerClient.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		1ACB2B241A5733F400333392 /* DatabaseProvider.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACB2B221A5733F400333392 /* DatabaseProvider.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		C814AA07FE1809DC92F36AE1 /* JSSanitizer.h in Headers */ = {isa = PBXBuildFile; fileRef = 49474B5B8A85231C8AF86CDD /* JSSanitizer.h */; };
+		B84ADDE80489D9F8CD7667BA /* JSSanitizerAttributeNamespace.h in Headers */ = {isa = PBXBuildFile; fileRef = B057BF57817E27C3C266F892 /* JSSanitizerAttributeNamespace.h */; };
+		EEC9FC037CCA63001871ED6D /* JSSanitizerConfig.h in Headers */ = {isa = PBXBuildFile; fileRef = 7C81CE80A52DD37CE910734B /* JSSanitizerConfig.h */; };
+		22071B875C5113D6EEFF064A /* JSSanitizerElementNamespace.h in Headers */ = {isa = PBXBuildFile; fileRef = D991307972281BD1288B8403 /* JSSanitizerElementNamespace.h */; };
+		79A1D28F8911C078A55CA82B /* JSSanitizerElementNamespaceWithAttributes.h in Headers */ = {isa = PBXBuildFile; fileRef = 546A37782A887B672846474D /* JSSanitizerElementNamespaceWithAttributes.h */; };
+		C681102D69FF50E6F0714647 /* JSSanitizerPresets.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C99272807CD28BFF803BFB1 /* JSSanitizerPresets.h */; };
+		9066DE5A8DC00FE8DA966B37 /* JSSanitizerProcessingInstruction.h in Headers */ = {isa = PBXBuildFile; fileRef = D44BCD269FBBE6853DA2AEA4 /* JSSanitizerProcessingInstruction.h */; };
+		EACE5BBF9C314CE64FEF3DED /* JSSetHTMLOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 8071B2A4343D066034ACA3BB /* JSSetHTMLOptions.h */; };
+		23C89DCD68062F6A061E792D /* JSSetHTMLUnsafeOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 048220F66F6CB4043AC66A55 /* JSSetHTMLUnsafeOptions.h */; };
 		1ACE53E00A8D18810022947D /* JSDOMParser.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACE53DE0A8D18810022947D /* JSDOMParser.h */; };
 		1ACE53E80A8D18E70022947D /* DOMParser.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACE53E20A8D18E70022947D /* DOMParser.h */; };
 		1ACE53EB0A8D18E70022947D /* XMLSerializer.h in Headers */ = {isa = PBXBuildFile; fileRef = 1ACE53E50A8D18E70022947D /* XMLSerializer.h */; };
@@ -4261,6 +4279,7 @@
 		A1763F411E20586E001D58DE /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1763F401E20586E001D58DE /* CFNetwork.framework */; };
 		A178A0072B7FFC4900C26789 /* WebSampleBufferVideoRendering.h in Headers */ = {isa = PBXBuildFile; fileRef = A178A0062B7FFC4900C26789 /* WebSampleBufferVideoRendering.h */; };
 		A17C81230F2A5CF7005DAAEB /* HTMLElementFactory.h in Headers */ = {isa = PBXBuildFile; fileRef = A17C81210F2A5CF7005DAAEB /* HTMLElementFactory.h */; };
+		2C4510A759455758E983D737 /* HTMLEventHandlerAttributes.h in Headers */ = {isa = PBXBuildFile; fileRef = 8F5C051116904629E2A1C96F /* HTMLEventHandlerAttributes.h */; };
 		A17D275E1EAC579800BF01E7 /* MediaSelectionOption.h in Headers */ = {isa = PBXBuildFile; fileRef = A17D275D1EAC579800BF01E7 /* MediaSelectionOption.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		A17FEE641F8893220021E811 /* PaymentSessionBase.h in Headers */ = {isa = PBXBuildFile; fileRef = A17FEE631F8893220021E811 /* PaymentSessionBase.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		A180AD5B219F81B000DC039A /* WebCoreAdditions.mm in Sources */ = {isa = PBXBuildFile; fileRef = A17E4F26219BC01600E1C7EE /* WebCoreAdditions.mm */; };
@@ -4362,6 +4381,7 @@
 		A31C4E5416E02B40002F7957 /* JSOESTextureHalfFloat.h in Headers */ = {isa = PBXBuildFile; fileRef = A31C4E5316E02B40002F7957 /* JSOESTextureHalfFloat.h */; };
 		A336CF322B86492700464599 /* TrustedType.h in Headers */ = {isa = PBXBuildFile; fileRef = A32E83D82B7CD9250055FE75 /* TrustedType.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		A336CF332B8649B100464599 /* TrustedHTML.h in Headers */ = {isa = PBXBuildFile; fileRef = 32DCA45E15BB34446EAEE9A2 /* TrustedHTML.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		53374AEEF0C296396EE30B26 /* TrustedHTMLParserOptions.h in Headers */ = {isa = PBXBuildFile; fileRef = 7194600DCA6324A821001AFE /* TrustedHTMLParserOptions.h */; };
 		A336CF342B8649B800464599 /* TrustedScript.h in Headers */ = {isa = PBXBuildFile; fileRef = 32DCABEB8FA0C9F00F1517A0 /* TrustedScript.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		A336CF352B8649BF00464599 /* TrustedScriptURL.h in Headers */ = {isa = PBXBuildFile; fileRef = 32DCAA107839AE7B23B295BC /* TrustedScriptURL.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		A396B1C829232B4F00469612 /* LibWebRTCVPXVideoDecoder.h in Headers */ = {isa = PBXBuildFile; fileRef = A396B1C429232B4F00469612 /* LibWebRTCVPXVideoDecoder.h */; };
@@ -7820,8 +7840,26 @@
 		04A1ED5B2F56606E009A61E2 /* LazyLoadElementObserver.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = LazyLoadElementObserver.cpp; sourceTree = "<group>"; };
 		04CF8DB82E1A2436F374BC05 /* UnifiedSource46-header-RenderStyleGetters.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "UnifiedSource46-header-RenderStyleGetters.cpp"; sourceTree = "<group>"; };
 		054E3A33256C3BD90072C5B9 /* ShadowRootInit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShadowRootInit.h; sourceTree = "<group>"; };
+		34FEFC064F86EE9D59D259B4 /* Sanitizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sanitizer.h; sourceTree = "<group>"; };
+		21F8807A7577085F0378EA30 /* SanitizerAttributeNamespace.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerAttributeNamespace.h; sourceTree = "<group>"; };
+		B5A42B8123E3747990325F65 /* SanitizerConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerConfig.h; sourceTree = "<group>"; };
+		24E46B3C38478CB0BE88F137 /* SanitizerElementNamespace.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerElementNamespace.h; sourceTree = "<group>"; };
+		AB91AACA339C56AF77533D51 /* SanitizerElementNamespaceWithAttributes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerElementNamespaceWithAttributes.h; sourceTree = "<group>"; };
+		58A475F163A6F0AB73A47AC3 /* SanitizerPresets.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerPresets.h; sourceTree = "<group>"; };
+		CF835D7F34D63F559D50613D /* SanitizerProcessingInstruction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SanitizerProcessingInstruction.h; sourceTree = "<group>"; };
+		AAF2F27CC78FE4F24A60338D /* SetHTMLOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SetHTMLOptions.h; sourceTree = "<group>"; };
+		EA101467FCB37B75523132B5 /* SetHTMLUnsafeOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SetHTMLUnsafeOptions.h; sourceTree = "<group>"; };
 		054E3A33256C3BD90072C5BF /* GetHTMLOptions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GetHTMLOptions.h; sourceTree = "<group>"; };
 		054E3A35256C3BD90072C5B9 /* ShadowRootInit.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = ShadowRootInit.idl; sourceTree = "<group>"; };
+		DA65A1DF6FF21AFC8D8D16B5 /* Sanitizer.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sanitizer.idl; sourceTree = "<group>"; };
+		6B4CC4AF385849D21E53CE3C /* SanitizerAttributeNamespace.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerAttributeNamespace.idl; sourceTree = "<group>"; };
+		7EB90D8E240EAC6905E28859 /* SanitizerConfig.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerConfig.idl; sourceTree = "<group>"; };
+		A826796A43429F824D2D49DD /* SanitizerElementNamespace.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerElementNamespace.idl; sourceTree = "<group>"; };
+		F4610C6D365FA90F1AA35F1B /* SanitizerElementNamespaceWithAttributes.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerElementNamespaceWithAttributes.idl; sourceTree = "<group>"; };
+		B6B2C47F240669BECD41B15A /* SanitizerPresets.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerPresets.idl; sourceTree = "<group>"; };
+		7C355A4F5EA17E9CFECA94A2 /* SanitizerProcessingInstruction.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SanitizerProcessingInstruction.idl; sourceTree = "<group>"; };
+		CFE9DF3F461BAB13B04E99AF /* SetHTMLOptions.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SetHTMLOptions.idl; sourceTree = "<group>"; };
+		8112403449AA17795C3B2254 /* SetHTMLUnsafeOptions.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = SetHTMLUnsafeOptions.idl; sourceTree = "<group>"; };
 		054E3A35256C3BD90072C5BF /* GetHTMLOptions.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = GetHTMLOptions.idl; sourceTree = "<group>"; };
 		0562F9601573F88F0031CA16 /* PlatformLayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlatformLayer.h; sourceTree = "<group>"; };
 		7A1C4E2F2E8B9D0100A1B2C3 /* QuirkTable.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = QuirkTable.json; sourceTree = "<group>"; };
@@ -9030,7 +9068,25 @@
 		1ACADD781880D91C00D8B71D /* ProgressTrackerClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgressTrackerClient.h; sourceTree = "<group>"; };
 		1ACB2B211A5733F400333392 /* DatabaseProvider.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = DatabaseProvider.cpp; sourceTree = "<group>"; };
 		1ACB2B221A5733F400333392 /* DatabaseProvider.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DatabaseProvider.h; sourceTree = "<group>"; };
+		412E1D7E81CFFA2C04767680 /* JSSanitizer.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizer.cpp; sourceTree = "<group>"; };
+		34525E51637D7A00429C8188 /* JSSanitizerAttributeNamespace.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerAttributeNamespace.cpp; sourceTree = "<group>"; };
+		B263264CCEF924C783E0F20E /* JSSanitizerConfig.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerConfig.cpp; sourceTree = "<group>"; };
+		D6F6F7F45CBED6E3C64B0271 /* JSSanitizerElementNamespace.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerElementNamespace.cpp; sourceTree = "<group>"; };
+		FF44F7535D7C1F5019A31B44 /* JSSanitizerElementNamespaceWithAttributes.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerElementNamespaceWithAttributes.cpp; sourceTree = "<group>"; };
+		2E08135785145AAD8A495EF0 /* JSSanitizerPresets.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerPresets.cpp; sourceTree = "<group>"; };
+		BDE668457FCC59AF7D0056C0 /* JSSanitizerProcessingInstruction.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSanitizerProcessingInstruction.cpp; sourceTree = "<group>"; };
+		FD7E3EC754B0DCB5FC592CB4 /* JSSetHTMLOptions.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSetHTMLOptions.cpp; sourceTree = "<group>"; };
+		53E3C28DDD638792DE6EC4A7 /* JSSetHTMLUnsafeOptions.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSSetHTMLUnsafeOptions.cpp; sourceTree = "<group>"; };
 		1ACE53DD0A8D18810022947D /* JSDOMParser.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = JSDOMParser.cpp; sourceTree = "<group>"; };
+		49474B5B8A85231C8AF86CDD /* JSSanitizer.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizer.h; sourceTree = "<group>"; };
+		B057BF57817E27C3C266F892 /* JSSanitizerAttributeNamespace.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerAttributeNamespace.h; sourceTree = "<group>"; };
+		7C81CE80A52DD37CE910734B /* JSSanitizerConfig.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerConfig.h; sourceTree = "<group>"; };
+		D991307972281BD1288B8403 /* JSSanitizerElementNamespace.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerElementNamespace.h; sourceTree = "<group>"; };
+		546A37782A887B672846474D /* JSSanitizerElementNamespaceWithAttributes.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerElementNamespaceWithAttributes.h; sourceTree = "<group>"; };
+		1C99272807CD28BFF803BFB1 /* JSSanitizerPresets.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerPresets.h; sourceTree = "<group>"; };
+		D44BCD269FBBE6853DA2AEA4 /* JSSanitizerProcessingInstruction.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSanitizerProcessingInstruction.h; sourceTree = "<group>"; };
+		8071B2A4343D066034ACA3BB /* JSSetHTMLOptions.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSetHTMLOptions.h; sourceTree = "<group>"; };
+		048220F66F6CB4043AC66A55 /* JSSetHTMLUnsafeOptions.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSSetHTMLUnsafeOptions.h; sourceTree = "<group>"; };
 		1ACE53DE0A8D18810022947D /* JSDOMParser.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = JSDOMParser.h; sourceTree = "<group>"; };
 		1ACE53E10A8D18E70022947D /* DOMParser.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = DOMParser.cpp; sourceTree = "<group>"; };
 		1ACE53E20A8D18E70022947D /* DOMParser.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = DOMParser.h; sourceTree = "<group>"; };
@@ -10705,6 +10761,7 @@
 		32DCA34F74DFCA903EBDBD93 /* TrustedScriptURL.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TrustedScriptURL.cpp; sourceTree = "<group>"; };
 		32DCA370FA13034072AC5C43 /* TrustedScript.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TrustedScript.cpp; sourceTree = "<group>"; };
 		32DCA45E15BB34446EAEE9A2 /* TrustedHTML.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrustedHTML.h; sourceTree = "<group>"; };
+		7194600DCA6324A821001AFE /* TrustedHTMLParserOptions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrustedHTMLParserOptions.h; sourceTree = "<group>"; };
 		32DCAA107839AE7B23B295BC /* TrustedScriptURL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrustedScriptURL.h; sourceTree = "<group>"; };
 		32DCABEB8FA0C9F00F1517A0 /* TrustedScript.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrustedScript.h; sourceTree = "<group>"; };
 		32DCAEAA06CF46D3B1B8048C /* TrustedHTML.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TrustedHTML.cpp; sourceTree = "<group>"; };
@@ -17051,6 +17108,7 @@
 		9BCCCA5320E7095D0068FB03 /* EventFactory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = EventFactory.cpp; sourceTree = "<group>"; };
 		9BCE2DDF29E7D10B0049093A /* EmptyHTMLCollection.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EmptyHTMLCollection.h; sourceTree = "<group>"; };
 		9BD0BF9112A42BF50072FD43 /* ScopedEventQueue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ScopedEventQueue.h; sourceTree = "<group>"; };
+		9ECC5A5B9CE4293CA2B7D557 /* Sanitizer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Sanitizer.cpp; sourceTree = "<group>"; };
 		9BD0BF9212A42BF50072FD43 /* ScopedEventQueue.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ScopedEventQueue.cpp; sourceTree = "<group>"; };
 		9BD1F6801F0462B8001C9CDD /* LayoutDisallowedScope.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LayoutDisallowedScope.h; sourceTree = "<group>"; };
 		9BD1F6811F046310001C9CDD /* LayoutDisallowedScope.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = LayoutDisallowedScope.cpp; sourceTree = "<group>"; };
@@ -17271,6 +17329,7 @@
 		A178A0062B7FFC4900C26789 /* WebSampleBufferVideoRendering.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WebSampleBufferVideoRendering.h; sourceTree = "<group>"; };
 		A17C81200F2A5CF7005DAAEB /* HTMLElementFactory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = HTMLElementFactory.cpp; sourceTree = "<group>"; };
 		A17C81210F2A5CF7005DAAEB /* HTMLElementFactory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HTMLElementFactory.h; sourceTree = "<group>"; };
+		8F5C051116904629E2A1C96F /* HTMLEventHandlerAttributes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HTMLEventHandlerAttributes.h; sourceTree = "<group>"; };
 		A17D275D1EAC579800BF01E7 /* MediaSelectionOption.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaSelectionOption.h; sourceTree = "<group>"; };
 		A17E4F26219BC01600E1C7EE /* WebCoreAdditions.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = WebCoreAdditions.mm; sourceTree = "<group>"; };
 		A17FEE631F8893220021E811 /* PaymentSessionBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PaymentSessionBase.h; sourceTree = "<group>"; };
@@ -17474,6 +17533,7 @@
 		A32E83D82B7CD9250055FE75 /* TrustedType.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TrustedType.h; sourceTree = "<group>"; };
 		A32E83D92B7CD9560055FE75 /* TrustedType.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TrustedType.cpp; sourceTree = "<group>"; };
 		A33A511B2B31DC3300284449 /* TrustedHTML.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = TrustedHTML.idl; sourceTree = "<group>"; };
+		839AC5FF22E6C6F3AFFC440A /* TrustedHTMLParserOptions.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = TrustedHTMLParserOptions.idl; sourceTree = "<group>"; };
 		A33A511C2B31DE4700284449 /* TrustedScript.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = TrustedScript.idl; sourceTree = "<group>"; };
 		A33A511E2B31DE8700284449 /* TrustedScriptURL.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = TrustedScriptURL.idl; sourceTree = "<group>"; };
 		A33A511F2B31DFF000284449 /* TrustedTypePolicy.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = TrustedTypePolicy.idl; sourceTree = "<group>"; };
@@ -17499,9 +17559,11 @@
 		A37A42E22527B49D00F75AFF /* EXTTextureCompressionRGTC.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EXTTextureCompressionRGTC.h; sourceTree = "<group>"; };
 		A37A42E32527B49E00F75AFF /* EXTTextureCompressionRGTC.idl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = EXTTextureCompressionRGTC.idl; sourceTree = "<group>"; };
 		A37F6EC52B46CDE800CF3639 /* CreateHTMLCallback.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = CreateHTMLCallback.idl; sourceTree = "<group>"; };
+		600C2B118CE8537254D8DE2C /* CreateParserOptionsCallback.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = CreateParserOptionsCallback.idl; sourceTree = "<group>"; };
 		A37F6EC62B46CE0700CF3639 /* CreateScriptCallback.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = CreateScriptCallback.idl; sourceTree = "<group>"; };
 		A37F6EC72B46CE1400CF3639 /* CreateScriptURLCallback.idl */ = {isa = PBXFileReference; lastKnownFileType = text; path = CreateScriptURLCallback.idl; sourceTree = "<group>"; };
 		A37F6EC82B46CE5D00CF3639 /* CreateHTMLCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateHTMLCallback.h; sourceTree = "<group>"; };
+		5BFCCA2493DD49A66955557F /* CreateParserOptionsCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateParserOptionsCallback.h; sourceTree = "<group>"; };
 		A37F6EC92B46CFFA00CF3639 /* CreateScriptCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateScriptCallback.h; sourceTree = "<group>"; };
 		A37F6ECA2B46D01F00CF3639 /* CreateScriptURLCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateScriptURLCallback.h; sourceTree = "<group>"; };
 		A38ADF712B8E386D00579A4F /* JSTrustedTypePolicyFactoryCustom.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = JSTrustedTypePolicyFactoryCustom.cpp; sourceTree = "<group>"; };
@@ -33352,6 +33414,7 @@
 				7C6771092526A45800FDEF00 /* HTMLElement+CSSOMView.idl */,
 				F523D23E02DE4396018635CA /* HTMLElement.cpp */,
 				F523D23F02DE4396018635CA /* HTMLElement.h */,
+				8F5C051116904629E2A1C96F /* HTMLEventHandlerAttributes.h */,
 				1A494BBB0A122DCD00FDAFC1 /* HTMLElement.idl */,
 				A871D4550A127CBC00B12A68 /* HTMLEmbedElement.cpp */,
 				A871D4520A127CBC00B12A68 /* HTMLEmbedElement.h */,
@@ -35842,7 +35905,25 @@
 		A83B79220CCB00F0000B0825 /* XML */ = {
 			isa = PBXGroup;
 			children = (
+				412E1D7E81CFFA2C04767680 /* JSSanitizer.cpp */,
+				34525E51637D7A00429C8188 /* JSSanitizerAttributeNamespace.cpp */,
+				B263264CCEF924C783E0F20E /* JSSanitizerConfig.cpp */,
+				D6F6F7F45CBED6E3C64B0271 /* JSSanitizerElementNamespace.cpp */,
+				FF44F7535D7C1F5019A31B44 /* JSSanitizerElementNamespaceWithAttributes.cpp */,
+				2E08135785145AAD8A495EF0 /* JSSanitizerPresets.cpp */,
+				BDE668457FCC59AF7D0056C0 /* JSSanitizerProcessingInstruction.cpp */,
+				FD7E3EC754B0DCB5FC592CB4 /* JSSetHTMLOptions.cpp */,
+				53E3C28DDD638792DE6EC4A7 /* JSSetHTMLUnsafeOptions.cpp */,
 				1ACE53DD0A8D18810022947D /* JSDOMParser.cpp */,
+				49474B5B8A85231C8AF86CDD /* JSSanitizer.h */,
+				B057BF57817E27C3C266F892 /* JSSanitizerAttributeNamespace.h */,
+				7C81CE80A52DD37CE910734B /* JSSanitizerConfig.h */,
+				D991307972281BD1288B8403 /* JSSanitizerElementNamespace.h */,
+				546A37782A887B672846474D /* JSSanitizerElementNamespaceWithAttributes.h */,
+				1C99272807CD28BFF803BFB1 /* JSSanitizerPresets.h */,
+				D44BCD269FBBE6853DA2AEA4 /* JSSanitizerProcessingInstruction.h */,
+				8071B2A4343D066034ACA3BB /* JSSetHTMLOptions.h */,
+				048220F66F6CB4043AC66A55 /* JSSetHTMLUnsafeOptions.h */,
 				1ACE53DE0A8D18810022947D /* JSDOMParser.h */,
 				BC348BD10DB7F804004ABAB9 /* JSXMLHttpRequest.cpp */,
 				BC348BD20DB7F804004ABAB9 /* JSXMLHttpRequest.h */,
@@ -42767,7 +42848,9 @@
 				97627B8C14FB3CEE002CDCA1 /* ContextDestructionObserver.h */,
 				46E01FAA2B2BB74F00DC3A97 /* ContextDestructionObserverInlines.h */,
 				A37F6EC82B46CE5D00CF3639 /* CreateHTMLCallback.h */,
+				5BFCCA2493DD49A66955557F /* CreateParserOptionsCallback.h */,
 				A37F6EC52B46CDE800CF3639 /* CreateHTMLCallback.idl */,
+				600C2B118CE8537254D8DE2C /* CreateParserOptionsCallback.idl */,
 				A37F6EC92B46CFFA00CF3639 /* CreateScriptCallback.h */,
 				A37F6EC62B46CE0700CF3639 /* CreateScriptCallback.idl */,
 				A37F6ECA2B46D01F00CF3639 /* CreateScriptURLCallback.h */,
@@ -43023,7 +43106,25 @@
 				46781A1328EFCF780095AD63 /* FullscreenOptions.idl */,
 				9BAAC4582151E77A003D4A98 /* GCReachableRef.cpp */,
 				9BAAC4562151E39E003D4A98 /* GCReachableRef.h */,
+				34FEFC064F86EE9D59D259B4 /* Sanitizer.h */,
+				21F8807A7577085F0378EA30 /* SanitizerAttributeNamespace.h */,
+				B5A42B8123E3747990325F65 /* SanitizerConfig.h */,
+				24E46B3C38478CB0BE88F137 /* SanitizerElementNamespace.h */,
+				AB91AACA339C56AF77533D51 /* SanitizerElementNamespaceWithAttributes.h */,
+				58A475F163A6F0AB73A47AC3 /* SanitizerPresets.h */,
+				CF835D7F34D63F559D50613D /* SanitizerProcessingInstruction.h */,
+				AAF2F27CC78FE4F24A60338D /* SetHTMLOptions.h */,
+				EA101467FCB37B75523132B5 /* SetHTMLUnsafeOptions.h */,
 				054E3A33256C3BD90072C5BF /* GetHTMLOptions.h */,
+				DA65A1DF6FF21AFC8D8D16B5 /* Sanitizer.idl */,
+				6B4CC4AF385849D21E53CE3C /* SanitizerAttributeNamespace.idl */,
+				7EB90D8E240EAC6905E28859 /* SanitizerConfig.idl */,
+				A826796A43429F824D2D49DD /* SanitizerElementNamespace.idl */,
+				F4610C6D365FA90F1AA35F1B /* SanitizerElementNamespaceWithAttributes.idl */,
+				B6B2C47F240669BECD41B15A /* SanitizerPresets.idl */,
+				7C355A4F5EA17E9CFECA94A2 /* SanitizerProcessingInstruction.idl */,
+				CFE9DF3F461BAB13B04E99AF /* SetHTMLOptions.idl */,
+				8112403449AA17795C3B2254 /* SetHTMLUnsafeOptions.idl */,
 				054E3A35256C3BD90072C5BF /* GetHTMLOptions.idl */,
 				7C2D722E25083A3400539662 /* GlobalEventHandlers+PointerEvents.idl */,
 				44BD2B36252779780055D95A /* GlobalEventHandlers+Selection.idl */,
@@ -43261,6 +43362,7 @@
 				4998AEC413F9D0EA0090B1AA /* RequestAnimationFrameCallback.h */,
 				4998AEC513F9D0EA0090B1AA /* RequestAnimationFrameCallback.idl */,
 				464F6ECD2C86CED5008A4915 /* SandboxFlags.h */,
+				9ECC5A5B9CE4293CA2B7D557 /* Sanitizer.cpp */,
 				9BD0BF9212A42BF50072FD43 /* ScopedEventQueue.cpp */,
 				9BD0BF9112A42BF50072FD43 /* ScopedEventQueue.h */,
 				A84D82C011D3474800972990 /* ScriptableDocumentParser.cpp */,
@@ -43400,7 +43502,9 @@
 				1A750D3C0A90DE35000FF215 /* TreeWalker.idl */,
 				32DCAEAA06CF46D3B1B8048C /* TrustedHTML.cpp */,
 				32DCA45E15BB34446EAEE9A2 /* TrustedHTML.h */,
+				7194600DCA6324A821001AFE /* TrustedHTMLParserOptions.h */,
 				A33A511B2B31DC3300284449 /* TrustedHTML.idl */,
+				839AC5FF22E6C6F3AFFC440A /* TrustedHTMLParserOptions.idl */,
 				32DCA370FA13034072AC5C43 /* TrustedScript.cpp */,
 				32DCABEB8FA0C9F00F1517A0 /* TrustedScript.h */,
 				A33A511C2B31DE4700284449 /* TrustedScript.idl */,
@@ -46034,6 +46138,15 @@
 				0FB6252F18DE1B1500A07C05 /* GeometryUtilities.h in Headers */,
 				46C83EFE1A9BBE2900A79A41 /* GeoNotifier.h in Headers */,
 				713F1D5A23DF1D8D003F5EFA /* GetAnimationsOptions.h in Headers */,
+				4593356CF31912743677731A /* Sanitizer.h in Headers */,
+				D398CF0F2FC68BE1ABF6E638 /* SanitizerAttributeNamespace.h in Headers */,
+				EEB92E5A1CC34CDFC592EFE0 /* SanitizerConfig.h in Headers */,
+				5C3538A814792CB962118155 /* SanitizerElementNamespace.h in Headers */,
+				C67F11CCD3A8B1AC453BC8FF /* SanitizerElementNamespaceWithAttributes.h in Headers */,
+				6E9E082A5628AA9D652A33D1 /* SanitizerPresets.h in Headers */,
+				1853BC5309C65AA9CF2148DE /* SanitizerProcessingInstruction.h in Headers */,
+				EF9BA4CF0CCDF001DCC9B7D4 /* SetHTMLOptions.h in Headers */,
+				C93B8B03A2A516AFC62491D1 /* SetHTMLUnsafeOptions.h in Headers */,
 				056A7AC8256C4F48002F9DDF /* GetHTMLOptions.h in Headers */,
 				46B95198207D634700A7D2DD /* GlobalFrameIdentifier.h in Headers */,
 				46B95197207D634000A7D2DD /* GlobalWindowIdentifier.h in Headers */,
@@ -46168,6 +46281,7 @@
 				46D21F192993268400835FBA /* HTMLDocumentParserFastPath.h in Headers */,
 				93F198E608245E59001E9ABC /* HTMLElement.h in Headers */,
 				A17C81230F2A5CF7005DAAEB /* HTMLElementFactory.h in Headers */,
+				2C4510A759455758E983D737 /* HTMLEventHandlerAttributes.h in Headers */,
 				977B37241228721700B81FF8 /* HTMLElementStack.h in Headers */,
 				B562DB6017D3CD630010AF96 /* HTMLElementTypeHelpers.h in Headers */,
 				A871D45C0A127CBC00B12A68 /* HTMLEmbedElement.h in Headers */,
@@ -46830,6 +46944,15 @@
 				A9D248090D757E7D00FDF959 /* JSDOMMimeTypeArray.h in Headers */,
 				7C8139A71ED6287400CE26E8 /* JSDOMOperation.h in Headers */,
 				7C8139A81ED6287400CE26E8 /* JSDOMOperationReturningPromise.h in Headers */,
+				C814AA07FE1809DC92F36AE1 /* JSSanitizer.h in Headers */,
+				B84ADDE80489D9F8CD7667BA /* JSSanitizerAttributeNamespace.h in Headers */,
+				EEC9FC037CCA63001871ED6D /* JSSanitizerConfig.h in Headers */,
+				22071B875C5113D6EEFF064A /* JSSanitizerElementNamespace.h in Headers */,
+				79A1D28F8911C078A55CA82B /* JSSanitizerElementNamespaceWithAttributes.h in Headers */,
+				C681102D69FF50E6F0714647 /* JSSanitizerPresets.h in Headers */,
+				9066DE5A8DC00FE8DA966B37 /* JSSanitizerProcessingInstruction.h in Headers */,
+				EACE5BBF9C314CE64FEF3DED /* JSSetHTMLOptions.h in Headers */,
+				23C89DCD68062F6A061E792D /* JSSetHTMLUnsafeOptions.h in Headers */,
 				1ACE53E00A8D18810022947D /* JSDOMParser.h in Headers */,
 				A9D247FF0D757E6900FDF959 /* JSDOMPlugin.h in Headers */,
 				A9D248010D757E6900FDF959 /* JSDOMPluginArray.h in Headers */,
@@ -50035,6 +50158,7 @@
 				854FE7390A2297BE0058D7AD /* TreeWalker.h in Headers */,
 				4C15D8D0294786F000A220AD /* TrustedFonts.h in Headers */,
 				A336CF332B8649B100464599 /* TrustedHTML.h in Headers */,
+				53374AEEF0C296396EE30B26 /* TrustedHTMLParserOptions.h in Headers */,
 				A336CF342B8649B800464599 /* TrustedScript.h in Headers */,
 				A336CF352B8649BF00464599 /* TrustedScriptURL.h in Headers */,
 				A336CF322B86492700464599 /* TrustedType.h in Headers */,

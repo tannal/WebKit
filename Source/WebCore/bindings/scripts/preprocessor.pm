@@ -51,7 +51,8 @@ sub applyPreprocessor
         $content =~ s|/\*.*?\*/||gs;
         # Strip // line comments only when requested. CSS files use // in URLs
         # so callers processing CSS must not pass $stripLineComments.
-        $content =~ s|//[^\n]*||g if $stripLineComments;
+        # Preserve URL defaults in quoted Web IDL strings.
+        $content =~ s{"[^"\n]*"(*SKIP)(*FAIL)|//[^\n]*}{}g if $stripLineComments;
     }
 
     if ($content !~ /^\s*#/m) {

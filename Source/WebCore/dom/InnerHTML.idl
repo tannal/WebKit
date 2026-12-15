@@ -26,7 +26,12 @@
 // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-parsing-and-serialization
 
 interface mixin InnerHTML {
-    [CEReactions=Needed] undefined setHTMLUnsafe((TrustedHTML or DOMString) html);
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined setHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined appendHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined prependHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, ImplementedBy=Sanitizer] undefined setHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined appendHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined prependHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
     [CEReactions=NotNeeded] DOMString getHTML(optional GetHTMLOptions options = {});
     [CEReactions=Needed] attribute (TrustedHTML or [LegacyNullToEmptyString] DOMString) innerHTML;
 };

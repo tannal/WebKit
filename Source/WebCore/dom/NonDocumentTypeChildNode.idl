@@ -28,4 +28,12 @@
 interface mixin NonDocumentTypeChildNode {
     readonly attribute Element? previousElementSibling;
     readonly attribute Element? nextElementSibling;
+
+    // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-insertion-methods
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined beforeHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined afterHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined replaceWithHTML(DOMString html, optional SetHTMLOptions options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined beforeHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined afterHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
+    [CEReactions=Needed, EnabledBySetting=SanitizerAPIEnabled, ImplementedBy=Sanitizer] undefined replaceWithHTMLUnsafe((TrustedHTML or DOMString) html, optional (SetHTMLUnsafeOptions or TrustedHTMLParserOptions) options = {});
 };

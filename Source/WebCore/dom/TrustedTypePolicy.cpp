@@ -28,8 +28,10 @@
 
 #include "ExceptionCode.h"
 #include "ExceptionOr.h"
+#include "Sanitizer.h"
 #include "ScriptWrappableInlines.h"
 #include "TrustedHTML.h"
+#include "TrustedHTMLParserOptions.h"
 #include "TrustedScript.h"
 #include "TrustedScriptURL.h"
 #include "TrustedType.h"
@@ -40,6 +42,7 @@
 
 namespace WebCore {
 
+WTF_MAKE_TZONE_ALLOCATED_IMPL(TrustedHTMLParserOptions);
 WTF_MAKE_TZONE_ALLOCATED_IMPL(TrustedTypePolicy);
 
 Ref<TrustedTypePolicy> TrustedTypePolicy::create(const String& name, const TrustedTypePolicyOptions& options)
@@ -64,6 +67,58 @@ ExceptionOr<Ref<TrustedHTML>> TrustedTypePolicy::createHTML(const String& input,
         dataString = emptyString();
 
     return TrustedHTML::create(dataString);
+}
+
+// https://w3c.github.io/trusted-types/dist/spec/#create-a-parser-options-callback-argument
+static ExceptionOr<Ref<Sanitizer>> cloneParserSanitizer(SetHTMLUnsafeOptions& options)
+{
+    ASSERT(options.sanitizer);
+    auto& input = *options.sanitizer;
+    if (auto* instance = std::get_if<Ref<Sanitizer>>(&input))
+        return Sanitizer::create((*instance)->get());
+    if (auto* config = std::get_if<SanitizerConfig>(&input))
+        return Sanitizer::create(WTF::move(*config));
+    return Sanitizer::create(std::get<SanitizerPresets>(input));
+}
+
+ExceptionOr<RefPtr<TrustedHTMLParserOptions>> TrustedTypePolicy::getParserOptions(SetHTMLUnsafeOptions&& input, FixedVector<JSC::Strong<JSC::Unknown>>&& arguments)
+{
+    if (!hasCreateParserOptions())
+        return nullptr;
+
+    if (input.sanitizer) {
+        auto clone = cloneParserSanitizer(input);
+        if (clone.hasException())
+            return clone.releaseException();
+        input.sanitizer = clone.releaseReturnValue();
+    }
+
+    auto result = m_options.createParserOptions->invokeRethrowingException(input, WTF::move(arguments));
+    if (result.type() == CallbackResultType::ExceptionThrown)
+        return Exception { ExceptionCode::ExistingExceptionError };
+    if (result.type() != CallbackResultType::Success)
+        return nullptr;
+
+    auto output = result.releaseReturnValue();
+    if (!output)
+        return nullptr;
+    if (output->sanitizer) {
+        auto clone = cloneParserSanitizer(*output);
+        if (clone.hasException())
+            return clone.releaseException();
+        output->sanitizer = clone.returnValue()->get();
+    }
+    return RefPtr { TrustedHTMLParserOptions::create(WTF::move(*output)) };
+}
+
+ExceptionOr<Ref<TrustedHTMLParserOptions>> TrustedTypePolicy::createParserOptions(SetHTMLUnsafeOptions&& input, FixedVector<JSC::Strong<JSC::Unknown>>&& arguments)
+{
+    auto result = getParserOptions(WTF::move(input), WTF::move(arguments));
+    if (result.hasException())
+        return result.releaseException();
+    if (!result.returnValue())
+        return Exception { ExceptionCode::TypeError, "The policy did not supply parser options"_s };
+    return result.releaseReturnValue().releaseNonNull();
 }
 
 ExceptionOr<Ref<TrustedScript>> TrustedTypePolicy::createScript(const String& input, FixedVector<JSC::Strong<JSC::Unknown>>&& arguments)
@@ -143,6 +198,8 @@ void TrustedTypePolicy::visitAdditionalChildrenInGCThread(Visitor& visitor)
     // here.
     SUPPRESS_UNCOUNTED_LOCAL if (auto* createHTML = m_options.createHTML.get())
         SUPPRESS_UNCOUNTED_ARG createHTML->visitJSFunctionInGCThread(visitor);
+    SUPPRESS_UNCOUNTED_LOCAL if (auto* createParserOptions = m_options.createParserOptions.get())
+        SUPPRESS_UNCOUNTED_ARG createParserOptions->visitJSFunctionInGCThread(visitor);
     SUPPRESS_UNCOUNTED_LOCAL if (auto* createScript = m_options.createScript.get())
         SUPPRESS_UNCOUNTED_ARG createScript->visitJSFunctionInGCThread(visitor);
     SUPPRESS_UNCOUNTED_LOCAL if (auto* createScriptURL = m_options.createScriptURL.get())

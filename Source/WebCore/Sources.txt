@@ -1476,6 +1476,7 @@ dom/QualifiedNameCache.cpp
 dom/RadioButtonGroups.cpp
 dom/Range.cpp
 dom/RejectedPromiseTracker.cpp
+dom/Sanitizer.cpp
 dom/ScopedEventQueue.cpp
 dom/ScriptElement.cpp
 dom/ScriptElementCachedScriptFetcher.cpp
@@ -4171,6 +4172,7 @@ JSCookieStoreGetOptions.cpp
 JSCookieStoreManager.cpp
 JSCountQueuingStrategy.cpp
 JSCreateHTMLCallback.cpp
+JSCreateParserOptionsCallback.cpp
 JSCreateScriptCallback.cpp
 JSCreateScriptURLCallback.cpp
 JSCredentialCreationOptions.cpp
@@ -5143,6 +5145,13 @@ JSSVGUseElement.cpp
 JSSVGViewElement.cpp
 JSSVGViewSpec.cpp
 JSSVGZoomAndPan.cpp
+JSSanitizer.cpp
+JSSanitizerAttributeNamespace.cpp
+JSSanitizerConfig.cpp
+JSSanitizerElementNamespace.cpp
+JSSanitizerElementNamespaceWithAttributes.cpp
+JSSanitizerPresets.cpp
+JSSanitizerProcessingInstruction.cpp
 JSScreen.cpp
 JSScreenOrientation.cpp
 JSScriptProcessorNode.cpp
@@ -5166,6 +5175,8 @@ JSServiceWorkerGlobalScope.cpp
 JSServiceWorkerRegistration.cpp @cost:3
 JSServiceWorkerUpdateViaCache.cpp
 JSServiceWorkerWindowClient.cpp
+JSSetHTMLOptions.cpp
+JSSetHTMLUnsafeOptions.cpp
 JSShadowRoot.cpp @cost:3
 JSShadowRootInit.cpp
 JSShadowRootMode.cpp
@@ -5238,6 +5249,7 @@ JSTransformStream.cpp
 JSTransformStreamDefaultController.cpp
 JSTreeWalker.cpp
 JSTrustedHTML.cpp
+JSTrustedHTMLParserOptions.cpp
 JSTrustedScript.cpp
 JSTrustedScriptURL.cpp
 JSTrustedTypePolicy.cpp

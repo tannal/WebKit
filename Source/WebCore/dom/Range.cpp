@@ -46,6 +46,7 @@
 #include "NodeWithIndex.h"
 #include "ProcessingInstruction.h"
 #include "RangeBoundaryPointInlines.h"
+#include "Sanitizer.h"
 #include "ScopedEventQueue.h"
 #include "ShadowRoot.h"
 #include "TextIterator.h"
@@ -754,7 +755,8 @@ String Range::toString() const
 ExceptionOr<Ref<DocumentFragment>> Range::createContextualFragment(Variant<Ref<TrustedHTML>, String>&& markup)
 {
     Ref node = startContainer();
-    auto stringValueHolder = trustedTypeCompliantString(protect(node->document().contextDocument()), WTF::move(markup), "Range createContextualFragment"_s);
+    SetHTMLUnsafeOptions options { true, std::nullopt };
+    auto stringValueHolder = Sanitizer::compliantLegacyHTML(protect(node->document()), WTF::move(markup), "Range createContextualFragment"_s, options);
 
     if (stringValueHolder.hasException())
         return stringValueHolder.releaseException();
@@ -768,7 +770,12 @@ ExceptionOr<Ref<DocumentFragment>> Range::createContextualFragment(Variant<Ref<T
         element = node->parentElement();
     if (!element || (element->document().isHTMLDocument() && is<HTMLHtmlElement>(*element)))
         element = HTMLBodyElement::create(protect(node->document()));
-    return WebCore::createContextualFragment(*element, stringValueHolder.releaseReturnValue(), { ParserContentPolicy::AllowScriptingContent, ParserContentPolicy::DoNotMarkAlreadyStarted });
+    if (options.sanitizer)
+        return Sanitizer::parseLegacyFragment(*element, *element, stringValueHolder.returnValue(), WTF::move(options));
+    OptionSet policy { ParserContentPolicy::AllowScriptingContent };
+    if (options.runScripts)
+        policy.add(ParserContentPolicy::DoNotMarkAlreadyStarted);
+    return WebCore::createContextualFragment(*element, stringValueHolder.releaseReturnValue(), policy);
 }
 
 ExceptionOr<RefPtr<Node>> Range::checkNodeOffsetPair(Node& node, unsigned offset)

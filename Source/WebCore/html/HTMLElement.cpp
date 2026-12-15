@@ -62,6 +62,7 @@
 #include "HTMLDialogElement.h"
 #include "HTMLDocument.h"
 #include "HTMLElementFactory.h"
+#include "HTMLEventHandlerAttributes.h"
 #include "HTMLFieldSetElement.h"
 #include "HTMLFormElement.h"
 #include "HTMLHeadingElement.h"
@@ -317,29 +318,7 @@ const AtomString& HTMLElement::eventNameForEventHandlerAttribute(const Qualified
         JSHTMLElement::forEachEventHandlerContentAttribute([&] (const AtomString& attributeName, const AtomString& eventName) {
             map.add(attributeName, eventName);
         });
-        // FIXME: Remove these special cases. These are not in IDL with [EventHandler] but were historically in this map.
-        static constexpr std::array table {
-            &onautocompleteAttr,
-            &onautocompleteerrorAttr,
-            &onbeforeloadAttr,
-            &onfocusinAttr,
-            &onfocusoutAttr,
-            &ongesturechangeAttr,
-            &ongestureendAttr,
-            &ongesturestartAttr,
-            &onwebkitbeginfullscreenAttr,
-            &onwebkitcurrentplaybacktargetiswirelesschangedAttr,
-            &onwebkitendfullscreenAttr,
-            &onwebkitfullscreenchangeAttr,
-            &onwebkitfullscreenerrorAttr,
-            &onwebkitkeyaddedAttr,
-            &onwebkitkeyerrorAttr,
-            &onwebkitkeymessageAttr,
-            &onwebkitneedkeyAttr,
-            &onwebkitplaybacktargetavailabilitychangedAttr,
-            &onwebkitpresentationmodechangedAttr,
-        };
-        for (auto& entry : table) {
+        for (auto& entry : legacyEventHandlerAttributes()) {
             auto& name = entry->get().localName();
             map.add(name, AtomString { name.impl(), 2, String::MaxLength });
         }

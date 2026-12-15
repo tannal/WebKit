@@ -1,0 +1,3 @@
+
+PASS Disabling Sanitizer preserves the existing unsafe API and ignores the sanitizer member.
+

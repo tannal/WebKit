@@ -1,0 +1,27 @@
+// Copyright (C) 2026 Contributors to the WebKit project
+// SPDX-License-Identifier: BSD-2-Clause
+
+// https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization
+
+[
+    EnabledBySetting=SanitizerAPIEnabled,
+    Exposed=Window
+]
+interface Sanitizer {
+    constructor(optional (SanitizerConfig or SanitizerPresets) configuration = "default");
+    // Query configuration:
+    SanitizerConfig get();
+    // Modify a Sanitizer's lists and fields:
+    boolean allowElement((DOMString or SanitizerElementNamespaceWithAttributes) element);
+    boolean removeElement((DOMString or SanitizerElementNamespace) element);
+    boolean replaceElementWithChildren((DOMString or SanitizerElementNamespace) element);
+    boolean allowProcessingInstruction((DOMString or SanitizerProcessingInstruction) pi);
+    boolean removeProcessingInstruction((DOMString or SanitizerProcessingInstruction) pi);
+    boolean allowAttribute((DOMString or SanitizerAttributeNamespace) attribute);
+    boolean removeAttribute((DOMString or SanitizerAttributeNamespace) attribute);
+    boolean setComments(boolean allow);
+    boolean setDataAttributes(boolean allow);
+    boolean setJavascriptURLs(boolean allow);
+    // Remove markup that executes script.
+    boolean removeUnsafe();
+};
